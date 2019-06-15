@@ -6,7 +6,8 @@
 
 # Data Structures
 ## Time and TimeDelta:
-* Contenders are numpy and pandas times and timeDelta. Believe (check) that only the pandas version wraps both the absolute (timeDelta) and calendar based (dateutil) style.
+* Contenders are numpy and pandas times and timeDelta. 
+* Do we need/want support for the calendar dependent ops like "relativedelta"?
 * Create a vtime() factory function that will hide the back-end implementation better
 * Maintain the constructor functions for deltas (seconds(30), ... years(10) ), again to hide the implementation
 * Parsed strings should follow pandas/xarray standards.

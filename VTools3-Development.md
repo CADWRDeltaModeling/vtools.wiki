@@ -1,10 +1,11 @@
 # Major design considerations
 1. Move to pandas/xarray
 2. Focus on netcdf and csv as data storage. De-emphasize dss.
-3. Strip down to value added functionality in our problem domain.
+3. Possibly reduce the functionality if idiomatic pandas does certain things better (but at the expense of backward compatibility).
+4. Move to python 3.
 
 # Definition of terms
-* _vtools2_ refers to the existing implementation of vtools, including its hand-rolled time series data structures. 
+* _vtools2_ refers to the existing implementation of vtools, including its hand-rolled time series data structures. It is implemented in python 2, although Nicky has some conversion going towards python 3. See final entry for discussion of this.
 
 * _vtools3_ refers to an implementation of vtools that is switched entirely to pandas/xarray data structures as the main implementation for time series. We simply will re-implement our most important capabilities and convenience functions. Existing vtools2 scripts using vtools3 will break, at the very least because pandas lacks the simple _.times_ and _.data_ attributes.  It is possible that we could manually add these attributes to pandas/xarray structures returned by our functions, possibly using a decorator. This could be done either to simplify retrieval and make fewer scripts break, or it could be done to print an informational deprecation warning ... or both. It was the intention that other tools like pyschism will be migrated to this when it is ready although they might make an intermediate stop at the "vtools2, python3" variant described below. There are two possible end goals:
 1. Emphasize parsimony and idiomatic pandas or backward compatibility. We would go through our API and keep only the things that are unique or make life easier
@@ -15,6 +16,11 @@
 1. Can we easily include DSS in such a move?
 2. Addition of a to_pd and/or to_xray helper for coercing to pandas
 3. Addition of a pd_vtools(ts) function to coerce from pandas
+
+I think there is some demand for this, particularly with HEC-DSS. However, it keeps vtools2 alive for longer, doesn't help much with vtools3 and we don't want to rely on the to_pd() stuff much in pyschism. For that, I prefer we make a fuller break to pandas and vtools3, perhaps not an incremental coding effort.
+
+
+
 
 * Delegation: this is an idea where vtools timeseries wrap and delegate to a pandas datastructure.  This will be a lot of work and is hard to maintain and to make interoperable with other tools that return vanilla pandas data structures.
 

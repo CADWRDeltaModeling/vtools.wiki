@@ -19,13 +19,7 @@
 
 I think there is some demand for this, particularly with HEC-DSS. However, it keeps vtools2 alive for longer, doesn't help much with vtools3 and we don't want to rely on the to_pd() stuff much in pyschism. For that, I prefer we make a fuller break to pandas and vtools3, perhaps not an incremental coding effort.
 
-
-
-
 * Delegation: this is an idea where vtools timeseries wrap and delegate to a pandas datastructure.  This will be a lot of work and is hard to maintain and to make interoperable with other tools that return vanilla pandas data structures.
-
-
-
 
 # Data Structures
 ## Time and TimeDelta:
@@ -34,6 +28,11 @@ I think there is some demand for this, particularly with HEC-DSS. However, it ke
 * Create a vtime() factory function that will hide the back-end implementation better
 * Maintain the constructor functions for deltas (seconds(30), ... years(10) ), again to hide the implementation
 * Parsed strings should follow pandas/xarray standards.
+
+## interval (vtools name) or freq (pandas name)
+This is the "time step" for a time series that has regular sampling. The object used in pandas is a DateOffset, which is distinct from a timeDelta. This should used any place a target dt is needed:
+ts2 = resample(ts1, interval) # interval will become a DateOffset
+ts2 = cosine_lanczos(ts1, hours(40)) # should hours(40) return a delta or a DateOffset?
 
 ## Time Series:
 Contenders for the main backend are pandas dataframe (and series) and xarray.DataArray.  

@@ -30,7 +30,7 @@ I think there is some demand for this, particularly with HEC-DSS. However, it ke
 * Parsed strings should follow pandas/xarray standards.
 
 ## interval (vtools name) or freq (pandas name)
-This is the "time step" for a time series that has regular sampling. The object used in pandas is a DateOffset, which is distinct from a timeDelta. This should used any place a target dt is needed:
+This is the "time step" for a time series that has regular sampling. The object used in pandas is often a DateOffset, which is distinct from a timeDelta. This should used any place a target dt is needed:
 ts2 = resample(ts1, interval) # interval will become a DateOffset
 ts2 = cosine_lanczos(ts1, hours(40)) # should hours(40) return a delta or a DateOffset?
 

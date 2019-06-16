@@ -3,6 +3,19 @@
 2. Focus on netcdf and csv as data storage. De-emphasize dss.
 3. Strip down to value added functionality in our problem domain.
 
+# Definition of terms
+* _vtools2_ refers to the existing implementation of vtools, including time series data structures. 
+
+* _vtools3_ refers to an implementation of vtools that is switched entirely to pandas/xarray data structures as the main implementation for time series. Although we can ease migration, existing vtools2 scripts using vtools3 will break, at the very least because of a lack of _.times_ and _.data_ attributes.  It is possible that we could manually add these attributes to pandas/xarray structures returned by our functions, either to make fewer scripts break or to print a deprecation warning. Other tools like pyschism will be migrated to this when it is ready, not to the mixed implementation described below.
+
+* vtools2, python3 (v2py3) refers to an implementation of current vtools that has been migrated to python3. Such an implementation would still be based on traditional vtools time series data structures. Some possible extensions and open questions include:
+1. Can we easily include DSS in such a move?
+2. Addition of a to_pd and/or to_xray helper for coercing to pandas
+3. Addition of a pd_vtools(ts) function to coerce from pandas
+
+I do not believe that the traditional vtools2, python2 combination should be altered more than this.
+
+
 
 # Data Structures
 ## Time and TimeDelta:

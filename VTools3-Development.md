@@ -22,15 +22,20 @@ I think there is some demand for this, particularly with HEC-DSS. However, it ke
 * Delegation: this is an idea where vtools timeseries wrap and delegate to a pandas datastructure.  This will be a lot of work and is hard to maintain and to make interoperable with other tools that return vanilla pandas data structures.
 
 # Data Structures
-## Time and TimeDelta:
-* Contenders are numpy and pandas times and timeDelta. 
-* Do we need/want support for the calendar dependent ops like "relativedelta"?
-* Create a vtime() factory function that will hide the back-end implementation better
-* Maintain the constructor functions for deltas (seconds(30), ... years(10) ), again to hide the implementation
-* Parsed strings should follow pandas/xarray standards.
+## Time 
+* Contenders are numpy.datetime64 and pandas Timestamp
+* From what I have seen, pd.Timestamp is very flexible and easy to conver to dtm.datetime and np.datetime64. 
+1. Works well with our nearly-ISO format and also works well constructed from integers: pd.Timestamp(2009,04,11,2,15). datetime64 is awkward this way.
+2. Should we create a vtime() factory function to hide the back-end implementation better? Probably not
 
-## interval (vtools name) or freq (pandas name)
-This is the "time step" for a time series that has regular sampling. The object used in pandas is often a DateOffset, which is distinct from a timeDelta. This should used any place a target dt is needed:
+
+# Deltas and intervals
+* Maintain the constructor functions for deltas (seconds(30), ... years(10) ), again to hide the implementation
+* Parsed strings should follow the pd.tseries.offset standards (15min, 1H, 1D, 1M)
+* The key sticking point here is the concept of a day. The pd.tseries.offset.Day is fine and it is the basis for the days(nday) factory function. Importantly, a DateOffset is not equivalent, because of DST quirks that we don't care about (daylight time). This also means that this kind of offset doesn't seem to support math (division of one interval by another). For this reason, legal "intervals" for functions based on regular time like tidal filtration will be based on pd.tseries.offset.Day. Even better would simply be to avoid this entirely and use minutes and hours. 
+* xarray and pd.DataFrames get built with pd.tseries.offsets as their "freq", which isn't really a frequency in signal processing terms.
+* I have not determined the interoperability of any of this with pandas timeDeltas.
+
 ts2 = resample(ts1, interval) # interval will become a DateOffset
 ts2 = cosine_lanczos(ts1, hours(40)) # should hours(40) return a delta or a DateOffset?
 
